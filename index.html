@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png" />
+
+        <title>Frontend Mentor | Article preview component</title>
+
+        <!-- manrope - google font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet" />
+
+        <!-- remixicon -->
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
+
+        <!-- tailwind css-->
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+        <style type="text/css">
+            :root {
+                --dark-grayish-blue: hsl(217, 19%, 35%);
+                --desaturated-dark-blue: hsl(214, 17%, 51%);
+                --grayish-blue: hsl(212, 23%, 69%);
+                --light-grayish-blue: hsl(210, 46%, 95%);
+            }
+
+            .bg-dark-grayish-blue {
+                background-color: var(--dark-grayish-blue);
+            }
+
+            .bg-grayish-blue {
+                background-color: var(--grayish-blue);
+            }
+
+            .bg-light-grayish-blue {
+                background-color: var(--light-grayish-blue);
+            }
+
+            .bg-desaturated-dark-blue {
+                background-color: var(--desaturated-dark-blue);
+            }
+
+            .text-dark-grayish-blue {
+                color: var(--dark-grayish-blue);
+            }
+
+            .text-desaturated-dark-blue {
+                color: var(--desaturated-dark-blue);
+            }
+
+            .text-grayish-blue {
+                color: var(--grayish-blue);
+            }
+
+            .text-light-grayish-blue {
+                color: var(--light-grayish-blue);
+            }
+
+            body {
+                font-family: "Manrope", sans-serif;
+                background-color: var(--light-grayish-blue);
+            }
+
+            #share-container-desktop::after {
+                content: "";
+                position: absolute;
+                bottom: -15px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 0;
+                height: 0;
+                border-left: 20px solid transparent;
+                border-right: 20px solid transparent;
+                border-top: 20px solid var(--dark-grayish-blue);
+            }
+        </style>
+    </head>
+    <body>
+        <!-- main start -->
+        <main class="mx-auto flex min-h-dvh w-full items-center justify-center p-6">
+            <!-- article start -->
+            <article class="flex w-full max-w-sm flex-col rounded-xl lg:max-w-4xl lg:flex-row">
+                <!-- figure start -->
+                <figure>
+                    <img
+                        src="images/drawers.jpg"
+                        alt="Green vintage drawers with white background"
+                        class="w-full rounded-t-xl object-cover object-center lg:rounded-l-xl lg:rounded-t-none"
+                    />
+                </figure>
+                <!-- figure end -->
+
+                <!-- body start -->
+                <div class="rounded-b-xl bg-zinc-50 shadow-xl lg:rounded-l-none lg:rounded-r-xl">
+                    <!-- content start -->
+                    <div class="space-y-4 px-8 pt-8">
+                        <h1 class="text-dark-grayish-blue font-bold">
+                            Shift the overall look and feel by adding these wonderful touches to furniture in your home
+                        </h1>
+                        <p class="text-grayish-blue text-sm font-medium">
+                            Ever been in a room and felt like something was missing? Perhaps it felt slightly bare and
+                            uninviting. I've got some simple tips to help you make any room feel complete.
+                        </p>
+                    </div>
+                    <!-- content end -->
+
+                    <!-- footer start -->
+                    <footer
+                        id="footer"
+                        class="relative mt-6 flex items-center justify-between rounded-b-xl px-8 py-4 transition-all duration-300 ease-in-out"
+                    >
+                        <!-- author start -->
+                        <div
+                            id="author-info"
+                            class="flex items-center gap-4 opacity-100 transition-all duration-300 ease-in-out"
+                        >
+                            <img
+                                src="images/avatar-michelle.jpg"
+                                width="42"
+                                height="42"
+                                alt="Michelle Appleton"
+                                class="rounded-full"
+                            />
+                            <div class="text-sm">
+                                <p class="text-dark-grayish-blue font-bold">Michelle Appleton</p>
+                                <time datetime="2020-06-28" class="text-grayish-blue font-medium">28 Jun 2020</time>
+                            </div>
+                        </div>
+                        <!-- author end -->
+
+                        <!-- share container for mobile start -->
+                        <div
+                            id="share-container-mobile"
+                            class="scale-85 pointer-events-none absolute left-0 top-0 flex h-full w-full items-center px-8 opacity-0 transition-all duration-300 ease-in-out"
+                        >
+                            <!-- share content start -->
+                            <ul class="text-light-grayish-blue flex flex-row items-center gap-2">
+                                <li class="text-grayish-blue mr-2 text-sm tracking-[.5rem]">SHARE</li>
+                                <li>
+                                    <a href="#"><i class="ri-facebook-box-fill text-3xl"></i></a>
+                                </li>
+                                <li>
+                                    <a href="#"><i class="ri-twitter-fill text-3xl"></i></a>
+                                </li>
+                                <li>
+                                    <a href="#"><i class="ri-pinterest-fill text-3xl"></i></a>
+                                </li>
+                            </ul>
+                            <!-- share content end-->
+                        </div>
+                        <!-- share container for mobile end -->
+
+                        <!-- share container for desktop start -->
+                        <div
+                            id="share-container-desktop"
+                            class="scale-65 -top-15 bg-dark-grayish-blue -right-22 pointer-events-none absolute hidden items-center rounded-xl px-8 py-3 opacity-0 transition-all duration-300 ease-in-out lg:block"
+                        >
+                            <!-- share content start -->
+                            <ul class="text-light-grayish-blue flex flex-row items-center gap-2">
+                                <li class="text-grayish-blue mr-2 text-sm tracking-[.5rem]">SHARE</li>
+                                <li>
+                                    <a href="#"><i class="ri-facebook-box-fill text-3xl"></i></a>
+                                </li>
+                                <li>
+                                    <a href="#"><i class="ri-twitter-fill text-3xl"></i></a>
+                                </li>
+                                <li>
+                                    <a href="#"><i class="ri-pinterest-fill text-3xl"></i></a>
+                                </li>
+                            </ul>
+                            <!-- share content end-->
+                        </div>
+                        <!-- share container for desktop end -->
+
+                        <!-- share button start -->
+                        <button
+                            id="share-button"
+                            class="bg-light-grayish-blue relative z-10 cursor-pointer rounded-full px-2 py-1 shadow-lg transition-all duration-300 hover:scale-110"
+                        >
+                            <i
+                                id="share-btn-icon"
+                                class="ri-share-forward-fill text-desaturated-dark-blue text-xl transition-colors duration-300"
+                            ></i>
+                        </button>
+                        <!-- share button end -->
+                    </footer>
+                    <!-- footer end-->
+                </div>
+                <!-- body end -->
+            </article>
+            <!-- article end -->
+        </main>
+        <!-- main end -->
+
+        <script src="script.js"></script>
+    </body>
+</html>
